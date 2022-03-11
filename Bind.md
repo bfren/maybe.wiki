@@ -16,7 +16,7 @@ However, there are two important differences:
 
 That said, you can be naughty because your binding function is still wrapped in a `try..catch` block. However _all_ exceptions caught in that block will return `None<T>` with a `R.UnhandledExceptionReason` as the Reason.
 
-### `Bind<TReturn>(Func<T, Maybe<TReturn>>) -> Maybe<TReturn>`
+### `Bind<T, TReturn>(Func<T, Maybe<TReturn>>) : Maybe<TReturn>`
 
 `Bind` does a `switch` and behaves like this:
 
