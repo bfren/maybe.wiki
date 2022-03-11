@@ -1,4 +1,11 @@
-# Some and None
+# Maybe
+
+## Contents
+* [[Home]]
+* [[Some and None|Some-and-None]]
+* **Chains**
+* [[Map]]
+* [[Bind]]
 
 ## `Some<T>(T) -> Maybe<T>`
 
