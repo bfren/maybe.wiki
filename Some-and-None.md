@@ -1,9 +1,7 @@
-# Maybe
-
 ## Contents
 * [[Home]]
-* [[Some and None|Some-and-None]]
-* **Chains**
+* **Some and None**
+* [[Chains]]
 * [[Map]]
 * [[Bind]]
 
