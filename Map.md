@@ -7,7 +7,7 @@
 
 ## Functional or fluent?
 
-Once we have used `Some<T>(T) -> Maybe<T>` to lift a value into the world of `Maybe<T>`, we need to do something with it by chaining our functions together. The `Maybe<T>` class comes with a load of methods which are actually wrappers for the functions that do the work.
+Once we have used `Some<T>(T) : Maybe<T>` to lift a value into the world of `Maybe<T>`, we need to do something with it by chaining our functions together. The `Maybe<T>` class comes with a load of methods which are actually wrappers for the functions that do the work.
 
 So, although you can use the functions directly, you'll find it much more convenient to write chains using the common C# fluent syntax. These two are functionally identical:
 
