@@ -2,10 +2,10 @@
 
 ## Contents
 * **Home**
-* [Some and None](../Some-and-None)
-* [Chains](../Chains)
-* [Map](../Map)
-* [Bind](../Bind)
+* [[Some and None|Some-and-None]]
+* [[Chains]]
+* [[Map]]
+* [[Bind]]
 
 ## The world of `Maybe<T>`
 
