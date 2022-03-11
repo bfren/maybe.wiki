@@ -10,12 +10,12 @@
 It's all very well creating a lovely `Maybe<T>` with `Some<T>(T) -> Maybe<T>`, but what do you do with it? Do you really want to have code like this everywhere:
 
 ```csharp
-var option = Some(42);
-if (option is None<int> none)
+var option = F.Some(42);
+if (option.IsNone(out var reason))
 {
     // do something
 }
-else if (option is Some<int> some)
+else if (option.IsSome(out var value))
 {
     // do something else
 }
@@ -55,4 +55,4 @@ Something goes wrong in the first link, and instead of a `Some<B>` to pass a val
 The chaining is handled by two function groups: `Map` and `Bind`. These do the switching for you:
 
 * if the input is `Some<T>` they pass the value to your function
-* if the input is `None<T>` they skip your function and return `None<U>` (the next type), preserving the Reason message
+* if the input is `None<T>` they skip your function and return `None<TReturn>` (the next type), preserving the Reason message
