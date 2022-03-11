@@ -20,7 +20,7 @@ Maybe<int> option = F.Some(number);
 // use implicit operator - which calls F.Some
 Maybe<int> option = number;
 
-// use an extension method - which calls F.Some
+// use an extension method (from MaybeF.Extensions) - which calls F.Some
 Maybe<int> option = number.Some();
 ```
 
