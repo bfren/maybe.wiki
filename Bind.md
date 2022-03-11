@@ -14,23 +14,23 @@ However, there are two important differences:
 1. `Bind` functions return an `Maybe<T>` (`Map` functions return `T` which is wrapped by `Some`).
 2. Therefore they are expected to handle their own exceptions - one of our key principles is the contract that **if a function returns `Maybe<T>` its exceptions have been handled**.  (The method signature therefore does not have a `Handler` in it.)
 
-That said, you can be naughty because your binding function is still wrapped in a `try..catch` block. However _all_ exceptions caught in that block will return `None<T>` with a `Msg.UnhandledExceptionMsg` as the Reason.
+That said, you can be naughty because your binding function is still wrapped in a `try..catch` block. However _all_ exceptions caught in that block will return `None<T>` with a `R.UnhandledExceptionReason` as the Reason.
 
-### `Bind<U>(Func<T, Maybe<U>>) -> Maybe<U>`
+### `Bind<TReturn>(Func<T, Maybe<TReturn>>) -> Maybe<TReturn>`
 
 `Bind` does a `switch` and behaves like this:
 
-* if the input `Maybe<T>` is `None<T>`, return `None<U>` with the original Reason
+* if the input `Maybe<T>` is `None<T>`, return `None<TReturn>` with the original Reason
 * if the input `Maybe<T>` is `Some<T>`...
   * get the Value `T`
-  * use that as the input and execute `Func<T, Maybe<U>>`, then return the result
+  * use that as the input and execute `Func<T, Maybe<TReturn>>`, then return the result
   * catch any unhandled exceptions using `DefaultHandler`
 
 See it in action here:
 
 ```csharp
 var result =
-    Some(3)
+    F.Some(3)
         .Bind( // x is 3
             x => Some(x * 4)
         )
@@ -49,12 +49,12 @@ var result =
         );
 ```
 
-This is identical to the previous snippet at the end of the [Map](https://app.gitbook.com/s/-Mi5pDpMOYrYPG416z1j/option/map) section - except there are no exception handling options. So, if you change `x / 2` to `x / 0` you will get an `UnhandledExceptionMsg`.
+This is identical to the previous snippet at the end of the [Map](https://app.gitbook.com/s/-Mi5pDpMOYrYPG416z1j/option/map) section - except there are no exception handling options. So, if you change `x / 2` to `x / 0` you will get an `UnhandledExceptionReason`.
 
 Bind comes into its own in more complex scenarios, for example data access:
 
 ```csharp
-Some(customerId)
+F.Some(customerId)
     .Bind(
         id => db.GetCustomer(id)
     )
@@ -85,7 +85,7 @@ If `db.GetCustomer()` fails, the next two operations are skipped, `AuditSwitch` 
 You can of course also return Tuples instead of single values, and C# is clever enough to give Tuples automatic names now as well:
 
 ```csharp
-Some(customerId)
+F.Some(customerId)
     .Bind(
         id => db.GetCustomer(id)
     )
@@ -119,16 +119,16 @@ async Task<Maybe<List<T>>> GetTaxonomyAsync<T>(Taxonomy taxonomy)
     using var w = Db.UnitOfWork;
 
     return await
-        Some(
+        F.Some(
             () => GetQuery(Db, taxonomy), // lift a function instead of a value
-            e => new Msg.GetTaxonomyQueryExceptionMsg(e)
+            e => new R.GetTaxonomyQueryExceptionReason(e)
         )
         .BindAsync(
             query => ExecuteQueryAsync(w, query, taxonomy)
         )
         .MapAsync(
             x => x.ToList(), // a simple lambda function is fine for this
-            DefaultHandler // no need for a custom error message here
+            F.DefaultHandler // no need for a custom error message here
         );
 }
 
