@@ -1,8 +1,4 @@
----
-description: Key principles and concepts of the Maybe<T> type.
----
-
-# Option
+# Maybe
 
 ## The world of `Maybe<T>`
 
