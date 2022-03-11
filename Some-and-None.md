@@ -184,7 +184,7 @@ Then in an `UpdateAsync()` function you could do something like this:
 return rowsAffected switch
 {
     1 =>
-        True,
+        F.True,
 
     _ =>
         F.None<bool>(new R.UpdateErrorReason<TEntity>(nameof(UpdateAsync), entity.Id))
