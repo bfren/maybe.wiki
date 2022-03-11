@@ -115,7 +115,7 @@ Maybe<int> Divide(int x, int y)
 
 public static class R
 {
-    public sealed record class DivisionExceptionReason(Exception Exception) : IExceptionReason { }
+    public sealed record class DivisionExceptionReason(Exception Value) : IExceptionReason { }
 }
 ```
 
@@ -151,7 +151,7 @@ if (option.IsNone(out var reason))
 
 public static class R
 {
-    public sealed record class DivisionExceptionReason (Exception Exception) : IExceptionReason { }
+    public sealed record class DivisionExceptionReason (Exception Value) : IExceptionReason { }
 }
 ```
 
