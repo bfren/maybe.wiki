@@ -1,5 +1,12 @@
 # Maybe
 
+## Contents
+* **Home**
+* [Some and None](../Some-and-None)
+* [Chains](../Chains)
+* [Map](../Map)
+* [Bind](../Bind)
+
 ## The world of `Maybe<T>`
 
 What if you could get away from huge classes with monster methods? What if you didn't have to worry about handling null values?
