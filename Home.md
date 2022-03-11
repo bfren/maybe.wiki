@@ -106,7 +106,7 @@ To enter the world we need to 'lift' values into it so we can benefit from all i
 
 ## Function signatures
 
-As `Maybe<T>` is a mix of OO and functional programming styles I will be using the following notation across the documentation: `function signature -> return type`, for example `AddTwoNumbers(int, int) -> int`. This is partly for brevity, and partly because it is similar to how function signatures are written in F#, which will become useful as the functions get more complex.
+As `Maybe<T>` is a mix of OO and functional programming styles I will be using the following notation across the documentation: `function signature : return type`, for example `AddTwoNumbers(int, int) : int`. This is partly for brevity, and partly because it is similar to how function signatures are written in F#, which will become useful as the functions get more complex.
 
 ## LINQPad settings
 
