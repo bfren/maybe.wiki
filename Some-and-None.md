@@ -198,6 +198,6 @@ In that last code snippet you may have `True`. That isn't a typo - there are two
 * `F.True` which returns `Some<bool>` with Value `true`
 * `F.False` which returns `Some<bool>` with Value `false`
 
-They are identical to writing `Some(true)` or `Some(false)` - but I like the shorthands.
+They are identical to writing `F.Some(true)` and `F.Some(false)` - but I like the shorthands.
 
 They exist because you don't want to return a `None<bool>` when something fails - you want to return a `Some<bool>` with a `false` value, so you can continue processing. This is what `F.False` is for.
