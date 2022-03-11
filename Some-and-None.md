@@ -5,7 +5,7 @@
 * [[Map]]
 * [[Bind]]
 
-## `Some<T>(T) -> Maybe<T>`
+## `Some<T>(T) : Maybe<T>`
 
 To lift a value into the world of `Maybe<T>` the main functions we use are all called **Some**.
 
@@ -41,7 +41,7 @@ Yes, it would.
 
 But first, we need to explore how we return `None<T>`
 
-## `None<T>(IReason) -> Maybe<T>`
+## `None<T>(IReason) : Maybe<T>`
 
 Where `Some<T>` wraps a value, `None<T>` is a null-safe way of representing no value, with a helpful reason _why_ there is no value: some input was invalid, an exception occurred, and so on. Note that **we **_**always**_** need to give a reason for a `None<T>`** - another key principle in the world of `Maybe<T>`.
 
@@ -121,7 +121,7 @@ public static class R
 
 Now we've seen `IExceptionReason` we can turn to the _other_ `Some` function, which takes a `Func<T>` instead of a `T`.
 
-## `Some<T>(Func<T>, Handler) -> Maybe<T>`
+## `Some<T>(Func<T>, Handler) : Maybe<T>`
 
 A key principle of `Maybe<T>` is that **we always handle our exceptions**. Therefore whenever we try to 'lift' a function instead of a value into the world of `Maybe<T>`, we need to catch things that go wrong.
 
