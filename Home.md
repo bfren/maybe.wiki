@@ -1,5 +1,3 @@
-# Maybe
-
 ## Contents
 * **Home**
 * [[Some and None|Some-and-None]]
