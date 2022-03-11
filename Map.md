@@ -25,7 +25,7 @@ In that snippet, `functional` and `fluent` are both `Some<string>` with Value `"
 
 From now on, I will give function signatures as their equivalent method on `Maybe<T>` because that _should_ help keep things a little clearer, and it's what you will actually use.
 
-## `Map<T, TReturn>(Func<T, TReturn>, Handler) -> Maybe<TReturn>`
+## `Map<T, TReturn>(Func<T, TReturn>, Handler) : Maybe<TReturn>`
 
 `Map` does a `switch` and behaves like this:
 
