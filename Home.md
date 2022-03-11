@@ -42,10 +42,10 @@ ProcessOptionAsync(
 Or this, which builds a SQL query, executes it, and then processes the results:
 
 ```csharp
-Return(modify)
+F.Some(opt)
     .Map(
         x => GetPostsQuery<TModel>(x),
-        e => new Msg.ErrorGettingPostsQueryExceptionMsg(e)
+        e => new R.ErrorGettingPostsQueryExceptionReason(e)
     )
     .BindAsync(
         x => x.ExecuteQueryAsync()
