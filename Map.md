@@ -12,58 +12,58 @@ Once we have used `Some<T>(T) -> Maybe<T>` to lift a value into the world of `Ma
 So, although you can use the functions directly, you'll find it much more convenient to write chains using the common C# fluent syntax. These two are functionally identical:
 
 ```csharp
-var option = Some(42);
+var option = F.Some(42);
 
 // functional syntax
-var functional = F.OptionF.Map(option, x => x.ToString(), DefaultHandler);
+var functional = F.Map(option, x => x.ToString(), F.DefaultHandler);
 
 // fluent syntax
-var fluent = option.Map(x => x.ToString(), DefaultHandler);
+var fluent = option.Map(x => x.ToString(), F.DefaultHandler);
 ```
 
 In that snippet, `functional` and `fluent` are both `Some<string>` with Value `"42"`.
 
 From now on, I will give function signatures as their equivalent method on `Maybe<T>` because that _should_ help keep things a little clearer, and it's what you will actually use.
 
-## `Map<U>(Func<T, U>, Handler) -> Maybe<U>`
+## `Map<TReturn>(Func<T, TReturn>, Handler) -> Maybe<TReturn>`
 
 `Map` does a `switch` and behaves like this:
 
-* if the input `Maybe<T>` is `None<T>`, return `None<U>` with the original Reason
+* if the input `Maybe<T>` is `None<T>`, return `None<TReturn>` with the original Reason
 * if the input `Maybe<T>` is `Some<T>`...
   * get the Value `T`
-  * use that as the input and execute `Func<T, U>`, then wrap the result in `Some<U>`
+  * use that as the input and execute `Func<T, TReturn>`, then wrap the result in `Some<TReturn>`
   * catch any exceptions using `Handler`
 
 See it in action here:
 
 ```csharp
 var result =
-    Some(3)
+    F.Some(3)
         .Map( // x is 3
             x => x * 4,
             DefaultHandler
         )
         .Map( // x is 12
             x => x / 2,
-            e => new Msg.DivisionFailedMsg(e)
+            e => new R.DivisionFailedReason(e)
         )
         .Map( // x is 6
             x => x * 7,
-            DefaultHandler
+            F.DefaultHandler
         )
         .Map(
             x => $"The answer is {x}.",
-            DefaultHandler
+            F.DefaultHandler
         )
         .AuditSwitch(
             some: val => Console.Write(val),
             none: msg => Console.Write(msg)
         );
 
-public static class Msg
+public static class R
 {
-    public sealed record class DivisionFailedMsg(Exception Exception) : IExceptionMsg { }
+    public sealed record class DivisionFailedReason(Exception Value) : IExceptionReason { }
 }
 ```
 
@@ -72,4 +72,4 @@ If you are using LINQPad to to you change the second `Map` in that sample so you
 There are two additional things to note here:
 
 1. `DefaultHandler` is available for you to use, but you should use it sparingly, and not rely on it, unless you really don't care about having helpful messages.
-2. `AuditSwitch(Action<T> some, Action<IMsg> none)` is useful for logging - the 'some' action receives the current Value (if the input is `Some<T>`) and the 'none' action receives the current Reason (if the input is `None<T>`).
+2. `AuditSwitch(Action<T> some, Action<IReason> none)` is useful for logging - the 'some' action receives the current Value (if the input is `Some<T>`) and the 'none' action receives the current Reason (if the input is `None<T>`).
