@@ -49,7 +49,7 @@ var result =
         );
 ```
 
-This is identical to the previous snippet at the end of the [Map](https://app.gitbook.com/s/-Mi5pDpMOYrYPG416z1j/option/map) section - except there are no exception handling options. So, if you change `x / 2` to `x / 0` you will get an `UnhandledExceptionMsg`.
+This is identical to the previous snippet at the end of the [[Map]] section - except there are no exception handling options. So, if you change `x / 2` to `x / 0` you will get an `UnhandledExceptionMsg`.
 
 Bind comes into its own in more complex scenarios, for example data access:
 
