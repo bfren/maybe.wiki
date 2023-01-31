@@ -67,7 +67,7 @@ Maybe<int> Divide(int x, int y)
 {
     if (y == 0)
     {
-        return F.None<int>(new M.YouCannotDivideByZeroMsg());
+        return F.None<int, M.YouCannotDivideByZeroMsg>();
     }
 
     return x / y;
