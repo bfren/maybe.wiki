@@ -43,7 +43,7 @@ Or this, which builds a SQL query, executes it, and then processes the results:
 F.Some(opt)
     .Map(
         x => GetPostsQuery<TModel>(x),
-        e => new R.ErrorGettingPostsQueryExceptionReason(e)
+        e => new M.ErrorGettingPostsQueryExceptionMsg(e)
     )
     .BindAsync(
         x => x.ExecuteQueryAsync()
