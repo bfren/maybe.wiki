@@ -50,9 +50,9 @@ Some<A> --> Link<A, B> --> Link<B, C> --> Link<C, D> --> None<D>
                          short circuit the other links
 ```
 
-Something goes wrong in the first link, and instead of a `Some<B>` to pass a value to the next link in the chain, we get a `None<B>` (with a Reason of course). All the next links in the chain are skipped, the `None<B>` is transformed into a `None<C>` and then to a `None<D>` (preserving the original Reason message), and returned.
+Something goes wrong in the first link, and instead of a `Some<B>` to pass a value to the next link in the chain, we get a `None<B>` (with a reason message of course). All the next links in the chain are skipped, the `None<B>` is transformed into a `None<C>` and then to a `None<D>` (preserving the original reason message), and returned.
 
 The chaining is handled by two function groups: `Map` and `Bind`. These do the switching for you:
 
 * if the input is `Some<T>` they pass the value to your function
-* if the input is `None<T>` they skip your function and return `None<TReturn>` (the next type), preserving the Reason message
+* if the input is `None<T>` they skip your function and return `None<TReturn>` (the next type), preserving the reason message
