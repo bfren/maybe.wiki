@@ -65,7 +65,7 @@ In the world of `Maybe<T>` the following key principles are followed:
 4. everything that can go wrong in your system has an `IMsg` which describes it
 5. once in the async world, we must stay in the async world
 
-If you haven't done any functional programming I suggest you read through the following, but if you want to see what `Maybe<T>` can do, you can go straight to [Return](https://app.gitbook.com/s/-Mi5pDpMOYrYPG416z1j/return).
+If you haven't done any functional programming I suggest you read through the following, but if you want to see what `Maybe<T>` can do, you can go straight to [[Some and None|Some-and-None]].
 
 ### Why?
 
