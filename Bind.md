@@ -14,13 +14,13 @@ However, there are two important differences:
 1. `Bind` functions return an `Maybe<T>` (`Map` functions return `T` which is wrapped by `Some`).
 2. Therefore they are expected to handle their own exceptions - one of our key principles is the contract that **if a function returns `Maybe<T>` its exceptions have been handled**.  (The method signature therefore does not have a `Handler` in it.)
 
-That said, you can be naughty because your binding function is still wrapped in a `try..catch` block. However _all_ exceptions caught in that block will return `None<T>` with a `R.UnhandledExceptionReason` as the Reason.
+That said, you can be naughty because your binding function is still wrapped in a `try..catch` block. However _all_ exceptions caught in that block will return `None<T>` with a `M.UnhandledExceptionMsg` as the reason message.
 
 ### `Bind<T, TReturn>(Func<T, Maybe<TReturn>>) : Maybe<TReturn>`
 
 `Bind` does a `switch` and behaves like this:
 
-* if the input `Maybe<T>` is `None<T>`, return `None<TReturn>` with the original Reason
+* if the input `Maybe<T>` is `None<T>`, return `None<TReturn>` with the original reason message
 * if the input `Maybe<T>` is `Some<T>`...
   * get the Value `T`
   * use that as the input and execute `Func<T, Maybe<TReturn>>`, then return the result
@@ -49,7 +49,7 @@ var result =
         );
 ```
 
-This is identical to the previous snippet at the end of the [Map](https://app.gitbook.com/s/-Mi5pDpMOYrYPG416z1j/option/map) section - except there are no exception handling options. So, if you change `x / 2` to `x / 0` you will get an `UnhandledExceptionReason`.
+This is identical to the previous snippet at the end of the [Map](https://app.gitbook.com/s/-Mi5pDpMOYrYPG416z1j/option/map) section - except there are no exception handling options. So, if you change `x / 2` to `x / 0` you will get an `UnhandledExceptionMsg`.
 
 Bind comes into its own in more complex scenarios, for example data access:
 
@@ -80,7 +80,7 @@ F.Some(customerId)
 // result is Maybe<OrderPlacedModel>
 ```
 
-If `db.GetCustomer()` fails, the next two operations are skipped, `AuditSwitch` is run with the `none` option, and a `None<OrderPlacedModel>` is returned with the reason from `db.GetCustomer()`.
+If `db.GetCustomer()` fails, the next two operations are skipped, `AuditSwitch` is run with the `none` option, and a `None<OrderPlacedModel>` is returned with the reason message from `db.GetCustomer()`.
 
 You can of course also return Tuples instead of single values, and C# is clever enough to give Tuples automatic names now as well:
 
@@ -121,7 +121,7 @@ async Task<Maybe<List<T>>> GetTaxonomyAsync<T>(Taxonomy taxonomy)
     return await
         F.Some(
             () => GetQuery(Db, taxonomy), // lift a function instead of a value
-            e => new R.GetTaxonomyQueryExceptionReason(e)
+            e => new M.GetTaxonomyQueryExceptionMsg(e)
         )
         .BindAsync(
             query => ExecuteQueryAsync(w, query, taxonomy)
