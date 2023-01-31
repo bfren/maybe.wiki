@@ -29,7 +29,7 @@ From now on, I will give function signatures as their equivalent method on `Mayb
 
 `Map` does a `switch` and behaves like this:
 
-* if the input `Maybe<T>` is `None<T>`, return `None<TReturn>` with the original Reason
+* if the input `Maybe<T>` is `None<T>`, return `None<TReturn>` with the original reason message
 * if the input `Maybe<T>` is `Some<T>`...
   * get the Value `T`
   * use that as the input and execute `Func<T, TReturn>`, then wrap the result in `Some<TReturn>`
@@ -46,7 +46,7 @@ var result =
         )
         .Map( // x is 12
             x => x / 2,
-            e => new R.DivisionFailedReason(e)
+            e => new M.DivisionFailedMsg(e)
         )
         .Map( // x is 6
             x => x * 7,
@@ -61,15 +61,15 @@ var result =
             none: msg => Console.Write(msg)
         );
 
-public static class R
+public static class M
 {
-    public sealed record class DivisionFailedReason(Exception Value) : IExceptionReason { }
+    public sealed record class DivisionFailedMsg(Exception Value) : IExceptionMsg { }
 }
 ```
 
-If you are using LINQPad to to you change the second `Map` in that sample so you have `x / 0` instead of `x / 2` and re-run the snippet, you will see that you still end up with an `Maybe<string>`, only this time it's `None<string>` with a `DivisionFailedMsg` as the Reason.
+If you are using LINQPad to to you change the second `Map` in that sample so you have `x / 0` instead of `x / 2` and re-run the snippet, you will see that you still end up with an `Maybe<string>`, only this time it's `None<string>` with a `DivisionFailedMsg` as the reason message.
 
 There are two additional things to note here:
 
 1. `DefaultHandler` is available for you to use, but you should use it sparingly, and not rely on it, unless you really don't care about having helpful messages.
-2. `AuditSwitch(Action<T> some, Action<IReason> none)` is useful for logging - the 'some' action receives the current Value (if the input is `Some<T>`) and the 'none' action receives the current Reason (if the input is `None<T>`).
+2. `AuditSwitch(Action<T> some, Action<IMsg> none)` is useful for logging - the 'some' action receives the current Value (if the input is `Some<T>`) and the 'none' action receives the current reason message (if the input is `None<T>`).
