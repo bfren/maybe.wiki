@@ -15,19 +15,19 @@ The following snippets all do the same thing, which is wrap a value in `Some<T>`
 int number = 42;
 
 // use a pure function to return a value as an Maybe<T>
-Maybe<int> option = F.Some(number);
+Maybe<int> maybe = F.Some(number);
 
 // use implicit operator - which calls F.Some()
-Maybe<int> option = number;
+Maybe<int> maybe = number;
 
 // use an extension method (from MaybeF.Extensions) - which calls F.Some()
-Maybe<int> option = number.Some();
+Maybe<int> maybe = number.Some();
 ```
 
-In each case the variable `option` is of type `Maybe<int>`, but specifically `Some<int>`, which means you can do the following:
+In each case the variable `maybe` is of type `Maybe<int>`, but specifically `Some<int>`, which means you can do the following:
 
 ```csharp
-if (option.IsSome(out var number))
+if (maybe.IsSome(out var number))
 {
     Console.Write("The answer to the question is '{0}'.", number);
 }
@@ -137,12 +137,12 @@ So, this snippet does exactly what the `Divide(int, int) -> Maybe<int>` function
 
 ```csharp
 int number = 42;
-Maybe<int> option = Some(
+var maybe = Some(
     () => number / 0,
     e => new M.DivisionExceptionMsg(e)
 );
 
-if (option.IsNone(out var reason))
+if (maybe.IsNone(out var reason))
 {
     Console.Write("Failed with {0}.", reason);
 }
@@ -193,7 +193,7 @@ return rowsAffected switch
 
 ## True and False
 
-In that last code snippet you may have `True`. That isn't a typo - there are two properties of `F.OptionF`:
+In that last code snippet you may have `True`. That isn't a typo - there are two properties of the static clas `MaybeF.F`:
 
 * `F.True` which returns `Some<bool>` with Value `true`
 * `F.False` which returns `Some<bool>` with Value `false`
