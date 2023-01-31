@@ -12,13 +12,13 @@ Once we have used `Some<T>(T) : Maybe<T>` to lift a value into the world of `May
 So, although you can use the functions directly, you'll find it much more convenient to write chains using the common C# fluent syntax. These two are functionally identical:
 
 ```csharp
-var option = F.Some(42);
+var maybe = F.Some(42);
 
 // functional syntax
-var functional = F.Map(option, x => x.ToString(), F.DefaultHandler);
+var functional = F.Map(maybe, x => x.ToString(), F.DefaultHandler);
 
 // fluent syntax
-var fluent = option.Map(x => x.ToString(), F.DefaultHandler);
+var fluent = maybe.Map(x => x.ToString(), F.DefaultHandler);
 ```
 
 In that snippet, `functional` and `fluent` are both `Some<string>` with Value `"42"`.
