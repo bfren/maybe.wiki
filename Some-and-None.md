@@ -41,7 +41,7 @@ Yes, it would.
 
 But first, we need to explore how we return `None<T>`
 
-## `None<T>(IReason) : Maybe<T>`
+## `None<T>(IMsg) : Maybe<T>`
 
 Where `Some<T>` wraps a value, `None<T>` is a null-safe way of representing no value, with a helpful reason _why_ there is no value: some input was invalid, an exception occurred, and so on. Note that **we **_**always**_** need to give a reason for a `None<T>`** - another key principle in the world of `Maybe<T>`.
 
@@ -67,23 +67,23 @@ Maybe<int> Divide(int x, int y)
 {
     if (y == 0)
     {
-        return F.None<int>(new R.YouCannotDivideByZeroReason());
+        return F.None<int>(new M.YouCannotDivideByZeroMsg());
     }
 
     return x / y;
 }
 
-public static class R
+public static class M
 {
-    public sealed record class YouCannotDivideByZeroReason : IReason { }
+    public sealed record class YouCannotDivideByZeroMsg : IMsg { }
 }
 ```
 
-My pattern is for each class I write to have a `R` static class, which contains all the reasons relating to that class. My practice is to implement my Reasons as `record` types - you don't have to do that.
+My pattern is for each class I write to have a `R` static class, which contains all the reasons relating to that class. My practice is to implement my reason messages as `record` types - you don't have to do that.
 
-(If your Reason has a public parameterless constructor you can use the function `None<T, IReason>() -> Maybe<T>` to create your `None<T>`.)
+(If your reason message has a public parameterless constructor you can use the function `None<T, IMsg>() -> Maybe<T>` to create your `None<T>`.)
 
-`MaybeF` comes with two message interfaces: `IReason` (which has no properties or methods) and `IExceptionReason` (which has one property: the exception). We'll explore exception handling in the next section - but another way of writing the code block above would be like this:
+`MaybeF` comes with two message interfaces: `IMsg` (which has no properties or methods) and `IExceptionMsg` (which has one property: the exception). We'll explore exception handling in the next section - but another way of writing the code block above would be like this:
 
 ```csharp
 var none = Divide(42, 0);
@@ -98,7 +98,7 @@ if (some.IsSome(out var value))
     Console.WriteLine("The result is: {0}.", value);
 }
 
-// Something went wrong: DivisionExceptionReason { Exception = ... }.
+// Something went wrong: DivisionExceptionMsg { Exception = ... }.
 // The result is: 7.
 
 Maybe<int> Divide(int x, int y)
@@ -109,17 +109,17 @@ Maybe<int> Divide(int x, int y)
     }
     catch (Exception e)
     {
-        return F.None<int>(new R.DivisionExceptionReason(e));
+        return F.None<int>(new M.DivisionExceptionMsg(e));
     }
 }
 
-public static class R
+public static class M
 {
-    public sealed record class DivisionExceptionReason(Exception Value) : IExceptionReason { }
+    public sealed record class DivisionExceptionMsg(Exception Value) : IExceptionMsg { }
 }
 ```
 
-Now we've seen `IExceptionReason` we can turn to the _other_ `Some` function, which takes a `Func<T>` instead of a `T`.
+Now we've seen `IExceptionMsg` we can turn to the _other_ `Some` function, which takes a `Func<T>` instead of a `T`.
 
 ## `Some<T>(Func<T>, Handler) : Maybe<T>`
 
@@ -128,10 +128,10 @@ A key principle of `Maybe<T>` is that **we always handle our exceptions**. There
 This is where the delegate `F.Handler` comes in, well, handy. Here is the definition of `Handler`:
 
 ```csharp
-public delegate IExceptionReason Handler(Exception e);
+public delegate IExceptionMsg Handler(Exception e);
 ```
 
-It takes an `Exception` and returns an `IExceptionReason `. The handler is used by `Return<T>(Func<T>, Handler)`, which creates a `None<T>` and adds the reason message created by the handler.
+It takes an `Exception` and returns an `IExceptionMsg`. The handler is used by `Return<T>(Func<T>, Handler)`, which creates a `None<T>` and adds the reason message created by the handler.
 
 So, this snippet does exactly what the `Divide(int, int) -> Maybe<int>` function did in the previous example, but without the `try..catch` block:
 
@@ -139,7 +139,7 @@ So, this snippet does exactly what the `Divide(int, int) -> Maybe<int>` function
 int number = 42;
 Maybe<int> option = Some(
     () => number / 0,
-    e => new R.DivisionExceptionReason(e)
+    e => new M.DivisionExceptionMsg(e)
 );
 
 if (option.IsNone(out var reason))
@@ -147,32 +147,32 @@ if (option.IsNone(out var reason))
     Console.Write("Failed with {0}.", reason);
 }
 
-// Failed with R.DivisionExceptionReason { Exception = ... }.
+// Failed with M.DivisionExceptionMsg { Exception = ... }.
 
-public static class R
+public static class M
 {
-    public sealed record class DivisionExceptionReason(Exception Value) : IExceptionReason { }
+    public sealed record class DivisionExceptionMsg(Exception Value) : IExceptionMsg { }
 }
 ```
 
-## Reasons
+## Reason Messages
 
-Reasons are a simple but incredibly powerful way of describing everything that can go wrong in your system. You could have your own namespace for them all, but I prefer to define the messages right next to the class that uses them.
+Reason messages are a simple but incredibly powerful way of describing everything that can go wrong in your system. You could have your own namespace for them all, but I prefer to define the messages right next to the class that uses them.
 
-To realise the true power of Reasons, you need to be disciplined about _never_ reusing them (or only rarely - I reuse mine only when I have two versions of the same function, for example sync / async).
+To realise the true power of reason messages, you need to be disciplined about _never_ reusing them (or only rarely - I reuse mine only when I have two versions of the same function, for example sync / async).
 
 This means:
 
-* when you log a `None<T>` with its Reason, you know exactly where the problem occurred
+* when you log a `None<T>` with its reason message, you know exactly where the problem occurred
 * if you want to provide user feedback and translations, you can have specific error messages based on where the problem occurred
 
 The messages we've used so far have been pretty simple, but here is an example:
 
 ```csharp
-public sealed record class UpdateErrorReason<T>(string Method, long Id);
+public sealed record class UpdateErrorMsg<T>(string Method, long Id) : IMsg;
 ```
 
-This Reason captures various important pieces of information:
+This reason message captures various important pieces of information:
 
 * the type `T` is the type of the entity being updated
 * `Method` is the name of the update method
@@ -187,7 +187,7 @@ return rowsAffected switch
         F.True,
 
     _ =>
-        F.None<bool>(new R.UpdateErrorReason<TEntity>(nameof(UpdateAsync), entity.Id))
+        F.None<bool>(new M.UpdateErrorMsg<TEntity>(nameof(UpdateAsync), entity.Id))
 }
 ```
 
