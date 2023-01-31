@@ -10,12 +10,12 @@
 It's all very well creating a lovely `Maybe<T>` with `Some<T>(T) -> Maybe<T>`, but what do you do with it? Do you really want to have code like this everywhere:
 
 ```csharp
-var option = F.Some(42);
-if (option.IsNone(out var reason))
+var maybe = F.Some(42);
+if (maybe.IsNone(out var reason))
 {
     // do something
 }
-else if (option.IsSome(out var value))
+else if (maybe.IsSome(out var value))
 {
     // do something else
 }
